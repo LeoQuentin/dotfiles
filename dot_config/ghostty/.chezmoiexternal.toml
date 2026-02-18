@@ -1,0 +1,4 @@
+["shaders"]
+    type = "git-repo"
+    url = "https://github.com/hackr-sh/ghostty-shaders.git"
+    refreshPeriod = "168h"

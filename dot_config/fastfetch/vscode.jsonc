@@ -1,0 +1,59 @@
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+    "logo": {
+        "source": "pokepick_mini",
+        "type": "command-raw",
+        "printRemaining": true,
+        "padding": {
+            "top": 0,
+            "right": 2
+        }
+    },
+    "display": {
+        "separator": "  "
+    },
+    "modules": [
+        {
+            "type": "gpu",
+            "key": "GPU",
+            "keyColor": "green"
+        },
+        {
+            "type": "command",
+            "key": "RAM",
+            "keyColor": "green",
+            "text": "free -h | awk '/^Mem:/{m=$3\"/\"$2} /^Swap:/{s=($3==\"0B\"||$3==\"0Bi\")?\"none\":$3} END{printf \"%s · Swap: %s\", m, s}'"
+        },
+        {
+            "type": "command",
+            "key": "PyEnv",
+            "keyColor": "yellow",
+            "text": "py=$(command -v python3 2>/dev/null || command -v python 2>/dev/null); [ -z \"$py\" ] && exit 0; if [ -n \"$CONDA_DEFAULT_ENV\" ]; then echo \"conda:$CONDA_DEFAULT_ENV ($py)\"; elif [ -n \"$VIRTUAL_ENV\" ]; then echo \"venv:${VIRTUAL_ENV##*/} ($py)\"; else echo \"system ($py)\"; fi"
+        },
+        {
+            "type": "command",
+            "key": "Git",
+            "keyColor": "yellow",
+            "text": "git symbolic-ref --quiet --short HEAD 2>/dev/null || git rev-parse --short HEAD 2>/dev/null || echo 'no repo'"
+        },
+        {
+            "type": "command",
+            "key": "Power",
+            "keyColor": "blue",
+            "text": "powerprofilesctl get | sed 's/performance/Performance/;s/balanced/Balanced/;s/power-saver/Power Saver/'"
+        },
+        {
+            "type": "cpu",
+            "key": "Temp",
+            "keyColor": "blue",
+            "temp": true,
+            "format": "{temperature}"
+        },
+        {
+            "type": "command",
+            "key": "Systemd",
+            "keyColor": "red",
+            "text": "n=$(systemctl --failed --no-legend --plain --no-pager 2>/dev/null | awk 'NF{c++} END{print c+0}'); [ \"$n\" -eq 0 ] && echo 'all clear' || echo \"$n failed\""
+        }
+    ]
+}

@@ -1,0 +1,19 @@
+export BROWSER=firefox
+export TERM=alacritty
+export QT_QPA_PLATFORMTHEME="qt5ct"
+export GTK_THEME=adw-gtk3-dark
+
+# >>> juliaup initialize >>>
+
+# !! Contents within this block are managed by juliaup !!
+
+case ":$PATH:" in
+    *:/home/leoquentin/.juliaup/bin:*)
+        ;;
+
+    *)
+        export PATH=/home/leoquentin/.juliaup/bin${PATH:+:${PATH}}
+        ;;
+esac
+
+# <<< juliaup initialize <<<

@@ -1,0 +1,6 @@
+// ────────────── Startup Applications ──────────────
+// https://github.com/YaLTeR/niri/wiki/Configuration:-Miscellaneous#spawn-sh-at-startup
+
+    spawn-sh-at-startup "eval $(gnome-keyring-daemon --start --components=secrets)" // Secret service for app API keys
+    spawn-sh-at-startup "/usr/lib/polkit-kde-authentication-agent-1 &" // Polkit
+    spawn-sh-at-startup "/home/leoquentin/.local/bin/start-swayidle &" // swayidle + swaylock hooks

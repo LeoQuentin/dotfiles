@@ -1,0 +1,25 @@
+window-rule {
+    geometry-corner-radius 20 // Set every window radius to 20
+    clip-to-geometry true
+}
+
+layer-rule {
+    match namespace="^noctalia-wallpaper*"
+    place-within-backdrop true
+}
+
+window-rule {
+    match app-id="com.mitchellh.ghostty" is-active=false
+    opacity 0.7
+}
+
+window-rule {
+    match app-id="^ghostty-below$"
+    default-window-height { proportion 0.3; }
+}
+
+window-rule {
+    match app-id="ghostty-below" is-active=false
+    opacity 0.7
+}
+

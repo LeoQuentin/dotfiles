@@ -1,0 +1,7 @@
+[
+  {
+    "bindings": {
+      "ctrl-shift-c": ["agent::NewExternalAgentThread", { "agent": "claude_code" }]
+    }
+  }
+]

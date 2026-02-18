@@ -1,0 +1,8 @@
+(defsrc
+  ;; key 133 is Super_L, but we can intercept it by device
+  lmet  ;; left meta/super
+)
+
+(deflayer default
+  (tap-hold 200 200 f20 lmet)  ;; tap = F20, hold = Super
+)

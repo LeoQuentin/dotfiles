@@ -1,0 +1,9 @@
+# Secrets
+.config/gh/hosts.yml
+
+# Machine-generated
+.config/fish/fish_variables
+.config/nvim/.git
+.config/micro/backups
+.config/micro/buffers
+.config/zed/settings_backup.json

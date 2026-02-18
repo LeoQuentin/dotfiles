@@ -1,0 +1,44 @@
+# Ghostty can reload the configuration while running by using the menu
+# options or the bound key (default: Command + Shift + comma on macOS and
+# Control + Shift + comma on other platforms). Not all config options can be
+# reloaded while running; some only apply to new windows and others may require
+# a full restart to take effect.
+
+# Font
+font-family = "MonoLisa"
+font-family-bold = "MonoLisa"
+font-family-italic = "MonoLisa"
+font-family-bold-italic = "MonoLisa"
+font-size = 12
+font-thicken = true
+font-thicken-strength = 255
+
+# MonoLisa font features - enable the ones you like
+font-feature = zero
+font-feature = ss01
+font-feature = ss11
+font-feature = ss15
+font-feature = ss16
+font-feature = calt
+font-feature = liga
+
+theme = noctalia
+
+# Window
+background-opacity = 0.99
+window-padding-x = 12
+window-padding-y = 8
+window-decoration = false
+
+# Cursor
+cursor-style = block
+cursor-style-blink = false
+
+# General
+copy-on-select = false
+confirm-close-surface = false
+
+
+# Shaders
+# custom-shader = ~/.config/ghostty/shaders/bloom075.glsl
+# custom-shader-animation = true

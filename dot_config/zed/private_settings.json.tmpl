@@ -1,0 +1,194 @@
+{
+  // Appearance
+  "language_models": {
+    "openai_compatible": {
+      "Fireworks": {
+        "api_url": "https://api.fireworks.ai/inference/v1/completions",
+        "available_models": [
+          {
+            "name": "glm-5",
+            "max_tokens": 200000,
+            "max_output_tokens": 64000,
+            "max_completion_tokens": 200000,
+            "capabilities": {
+              "tools": true,
+              "images": false,
+              "parallel_tool_calls": false,
+              "prompt_cache_key": false,
+              "chat_completions": true
+            }
+          }
+        ]
+      },
+      "zAI": {
+        "api_url": "https://api.z.ai/api/coding/paas/v4",
+        "available_models": [
+          {
+            "name": "GLM-5",
+            "max_tokens": 200000,
+            "max_output_tokens": 64000,
+            "max_completion_tokens": 200000,
+            "capabilities": {
+              "tools": true,
+              "images": false,
+              "parallel_tool_calls": false,
+              "prompt_cache_key": false,
+              "chat_completions": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false
+  },
+  "context_servers": {
+    "mcp-server-context7": {
+      "enabled": true,
+      "remote": false,
+      "settings": {
+        "context7_api_key": "{{ env "CONTEXT7_API_KEY" }}"
+      }
+    }
+  },
+  "theme": {
+    "mode": "dark",
+    "light": "Noctalia Light Transparent",
+    "dark": "Noctalia Dark"
+  },
+  "icon_theme": {
+    "mode": "system",
+    "light": "Catppuccin Latte",
+    "dark": "Catppuccin Frappé"
+  },
+
+  // Fonts — MonoLisa matching Ghostty config
+  "buffer_font_family": "MonoLisa",
+  "buffer_font_size": 15,
+  "buffer_font_features": {
+    "zero": true,
+    "ss01": true,
+    "ss11": true,
+    "ss15": true,
+    "ss16": true,
+    "calt": true,
+    "liga": true
+  },
+  "buffer_line_height": "comfortable",
+  "ui_font_family": "Recursive Sans Linear Static",
+  "ui_font_size": 15,
+
+  // Editor
+  "vim_mode": true,
+  "base_keymap": "VSCode",
+  "autosave": "on_focus_change",
+  "format_on_save": "on",
+  "tab_size": 4,
+  "soft_wrap": "none",
+  "show_whitespaces": "boundary",
+  "relative_line_numbers": "enabled",
+  "scrollbar": {
+    "show": "auto"
+  },
+  "inlay_hints": {
+    "enabled": true
+  },
+
+  // Title bar
+  "title_bar": {
+    "show_sign_in": false
+  },
+
+  // Session
+  "session": {
+    "trust_all_worktrees": true
+  },
+
+  // Terminal — Fish shell, MonoLisa font
+  "terminal": {
+    "shell": {
+      "program": "/usr/bin/fish"
+    },
+    "font_family": "MonoLisa",
+    "font_size": 13,
+    "font_features": {
+      "zero": true,
+      "ss01": true,
+      "ss11": true,
+      "ss15": true,
+      "ss16": true,
+      "calt": true,
+      "liga": true
+    },
+    "blinking": "off",
+    "line_height": "standard"
+  },
+
+  // Git
+  "git": {
+    "git_gutter": "tracked_files",
+    "inline_blame": {
+      "enabled": true,
+      "show_commit_summary": true,
+      "min_column": 60
+    },
+    "hunk_style": "staged_hollow"
+  },
+
+  // AI — Claude Code as external agent
+  "agent": {
+    "inline_assistant_model": {
+      "provider": "Fireworks",
+      "model": "glm-5"
+    },
+    "default_model": {
+      "provider": "Fireworks",
+      "model": "glm-5"
+    },
+    "enabled": true
+  },
+
+  // Language: Python — Ruff (format + lint) + Pyright (type checking)
+  "languages": {
+    "Python": {
+      "format_on_save": "on",
+      "formatter": {
+        "language_server": {
+          "name": "ruff"
+        }
+      },
+      "code_actions_on_format": {
+        "source.organizeImports.ruff": true
+      },
+      "tab_size": 4
+    },
+    "Julia": {
+      "format_on_save": "on",
+      "tab_size": 4
+    },
+    "LaTeX": {
+      "soft_wrap": "preferred_line_length",
+      "preferred_line_length": 100,
+      "format_on_save": "off"
+    },
+    "Typst": {
+      "format_on_save": "on",
+      "soft_wrap": "preferred_line_length",
+      "preferred_line_length": 100,
+      "tab_size": 2
+    }
+  },
+
+  // LSP settings
+  "lsp": {
+    "pyright": {
+      "settings": {
+        "python.analysis": {
+          "typeCheckingMode": "basic"
+        }
+      }
+    }
+  }
+}
